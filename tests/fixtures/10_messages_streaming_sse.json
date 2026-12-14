@@ -1,0 +1,112 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/messages",
+    "headers": {
+      "x-api-key": "REDACTED_MODEL_API_KEY",
+      "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+      "anthropic-version": "2023-06-01",
+      "Content-Type": "application/json",
+      "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+    },
+    "body": {
+      "model": "muse-ember-1.1",
+      "max_tokens": 1024,
+      "stream": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "List 3 colors separated by commas."
+        }
+      ]
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "text/event-stream",
+      "x-ratelimit-limit-requests": "150",
+      "x-ratelimit-remaining-requests": "148",
+      "x-ratelimit-limit-tokens": "3000000",
+      "x-ratelimit-remaining-tokens": "2999911",
+      "x-request-id": "d9f78d3f-8bf9-46c9-a977-2e47449bd609"
+    },
+    "sse_event_count": 6,
+    "sse_events": [
+      {
+        "event": "message_start",
+        "data": {
+          "message": {
+            "content": [],
+            "id": "msg_6b1ffac99ba4383033834639",
+            "model": "muse-ember-1.1",
+            "role": "assistant",
+            "stop_reason": null,
+            "stop_sequence": null,
+            "type": "message",
+            "usage": {
+              "input_tokens": 0,
+              "output_tokens": 0
+            }
+          },
+          "type": "message_start"
+        }
+      },
+      {
+        "event": "content_block_start",
+        "data": {
+          "content_block": {
+            "text": "",
+            "type": "text"
+          },
+          "index": 0,
+          "type": "content_block_start"
+        }
+      },
+      {
+        "event": "content_block_delta",
+        "data": {
+          "delta": {
+            "text": "red, green, blue",
+            "type": "text_delta"
+          },
+          "index": 0,
+          "type": "content_block_delta"
+        }
+      },
+      {
+        "event": "content_block_stop",
+        "data": {
+          "index": 0,
+          "type": "content_block_stop"
+        }
+      },
+      {
+        "event": "message_delta",
+        "data": {
+          "delta": {
+            "stop_reason": "end_turn",
+            "stop_sequence": null
+          },
+          "type": "message_delta",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 16,
+            "output_tokens": 287,
+            "output_tokens_details": {
+              "thinking_tokens": 273
+            }
+          }
+        }
+      },
+      {
+        "event": "message_stop",
+        "data": {
+          "type": "message_stop"
+        }
+      }
+    ],
+    "raw_sse": "event: message_start\ndata: {\"message\":{\"content\":[],\"id\":\"msg_6b1ffac99ba4383033834639\",\"model\":\"muse-ember-1.1\",\"role\":\"assistant\",\"stop_reason\":null,\"stop_sequence\":null,\"type\":\"message\",\"usage\":{\"input_tokens\":0,\"output_tokens\":0}},\"type\":\"message_start\"}\n\nevent: content_block_start\ndata: {\"content_block\":{\"text\":\"\",\"type\":\"text\"},\"index\":0,\"type\":\"content_block_start\"}\n\nevent: content_block_delta\ndata: {\"delta\":{\"text\":\"red, green, blue\",\"type\":\"text_delta\"},\"index\":0,\"type\":\"content_block_delta\"}\n\nevent: content_block_stop\ndata: {\"index\":0,\"type\":\"content_block_stop\"}\n\nevent: message_delta\ndata: {\"delta\":{\"stop_reason\":\"end_turn\",\"stop_sequence\":null},\"type\":\"message_delta\",\"usage\":{\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"input_tokens\":16,\"output_tokens\":287,\"output_tokens_details\":{\"thinking_tokens\":273}}}\n\nevent: message_stop\ndata: {\"type\":\"message_stop\"}\n\n"
+  }
+}

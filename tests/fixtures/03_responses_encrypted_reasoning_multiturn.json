@@ -1,0 +1,218 @@
+{
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+        },
+        "body": {
+          "model": "muse-ember-1.1",
+          "input": "Compute 19 * 23 and remember the result as X. Reply with just X.",
+          "reasoning": {
+            "effort": "low"
+          },
+          "include": [
+            "reasoning.encrypted_content"
+          ],
+          "max_output_tokens": 512
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit-requests": "150",
+          "x-ratelimit-remaining-requests": "147",
+          "x-ratelimit-limit-tokens": "3000000",
+          "x-ratelimit-remaining-tokens": "2999863",
+          "x-request-id": "a89778f4-b242-4099-8233-def972bc43ef"
+        },
+        "body": {
+          "top_logprobs": 0,
+          "temperature": 1.0,
+          "top_p": 1.0,
+          "service_tier": "default",
+          "model": "muse-ember-1.1",
+          "reasoning": {
+            "effort": "low"
+          },
+          "background": false,
+          "tools": [],
+          "tool_choice": "auto",
+          "truncation": "disabled",
+          "id": "resp_6b1ff8d82eb5a00c715648ba",
+          "object": "response",
+          "status": "completed",
+          "created_at": 1797257432.0,
+          "completed_at": 1797257432.0,
+          "error": null,
+          "incomplete_details": null,
+          "output": [
+            {
+              "type": "reasoning",
+              "id": "rs_6b1ff8d82eb5a00c715648ba:rs_3cd861be-1dae-4104-b3a1-1194cea65322",
+              "encrypted_content": "Q-PaDgHA28q1ribumtkfcUIdD1zk85qvfXqFJzpKkEmGIEDuFhRdwpaOpRX1XrW1DDNiT2fA6XwKnPQWEF5E9FWFCtiBxRjl_F2GCtwzOL85Y8stFOejOX2tafVf484kTbDxVAtAdmZDpjFVFZpa0cHoXwacjKKu62Msg7GwiXArj5GG-YykciUXEJAI3DwgWT0xlayr360RQkQf__9Xx3Wj45oJ56XFSKitDenEfrmuTgBMK2bHBdtHpHJzz1JHdY5t3pHE3hnX-rWrqw6pUhdAytAXL8SaapKQTUJVAFYTiqACmWXJnD8e6FRGs1TBOvQDLx_r768LXS1G2yLpmOH_sl-5nmWUVadOzwKY01kKuwhAMhrC7FiDJL4rZQR8G6jhdFdfgz6IYI_nFDC6Jlh9ZiNMybet63HWg1tDivZ-Gwzqf4nfKhCz6CK6WKE_8hDidtSM9SUL63BKQRBwJ2HsoyBRcHyjuF5ZYUwu21VaPvLkODolqutFzCSMJ45_NChgHN7nrV-OWscCyEmllC4-AS4Mdv5PGJZmY_9-AWPb54LMYNxF2ylgu1cVr-5tFVSl7sXTuOFG3WNla165rbcQV20TFUI-9l1Z_cowitSZY-Vo5TXdFQjZQn2FLkyDUqxEzaNLRVmsJSSXmPB1VF4XtIibhcP8G2hFyYyrDreRAWvlMdp0AtuZuz7gNS9ew5ZGD_zp4mj_NjtJbmimWVKpE8sgL5g4lCizA1boXqNb4vbaCzg7X9_2_5LKIlCt4RwQWDpuhzTP9DRkUOoIrZQkR-FNAmYjxBWIWEfKYAl4QpohjLlpcyth1OmcnCT_DxVMCBfrUbdNtEBvt35cWvDx5Ve0yw2CYXe2Rr17X8FlnxM8x2co4P3PCOmgGTYJk4-6D8DcyfWYDgaxSz-qxgQwTAaTlLkwujclHAeIX8XTlOwGNhxcgWvWHKzhubGmDTUvusrVOKfXCfF3Ov3O9rgLmQP3IHvvetxFSMOznfIJtkOrVzhPZb-iFW2BpwGk_CXHVmtJvzAs0kOaN3gS6gQwcz0ZeukF_oELL-F_p6gBZlSyO96Tyo3obxH3XM_wdKBUWr5ethvXHoZNRLxQmdHNwnxkXiqysTwJmirw5ggeXKbgpeQ4M5h2R9i1husiaxccNJakny8Wv7WJTMAQPiqOjiLPcqZNiXcvMS-pkIw8F21HW-cJWeixOWL5XpmwgsrUVCRNlhW2xqHvHCJiCEnO-5n0HRwOf1FNKpWuhw6pJUfmHZxOb-noPxyVrOYxDJaScyPLKFfiQQzm0zNgZz4Zs9kvDcdLaoyByxp36vsNBbRcAulFqUr6_XtiO_SNrngjw8F2LXt1CD0sA_fIMLcynVdU1mng3LR5b-d5w0K5G4cLELpS8-g_y6QLowr8hgXL3MVpXJowWAZKfw",
+              "summary": [],
+              "status": "completed"
+            },
+            {
+              "type": "message",
+              "id": "msg_9dfed7f8-214d-497d-ad35-4120c7bf27b7",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "437",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "status": "completed"
+            }
+          ],
+          "instructions": null,
+          "usage": {
+            "input_tokens": 26,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 147,
+            "output_tokens_details": {
+              "reasoning_tokens": 137
+            },
+            "total_tokens": 173
+          },
+          "parallel_tool_calls": true,
+          "store": true,
+          "max_output_tokens": 512
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+        },
+        "body": {
+          "model": "muse-ember-1.1",
+          "input": [
+            {
+              "role": "user",
+              "content": "Compute 19 * 23 and remember the result as X. Reply with just X."
+            },
+            {
+              "type": "reasoning",
+              "id": "rs_6b1ff8d82eb5a00c715648ba:rs_3cd861be-1dae-4104-b3a1-1194cea65322",
+              "encrypted_content": "Q-PaDgHA28q1ribumtkfcUIdD1zk85qvfXqFJzpKkEmGIEDuFhRdwpaOpRX1XrW1DDNiT2fA6XwKnPQWEF5E9FWFCtiBxRjl_F2GCtwzOL85Y8stFOejOX2tafVf484kTbDxVAtAdmZDpjFVFZpa0cHoXwacjKKu62Msg7GwiXArj5GG-YykciUXEJAI3DwgWT0xlayr360RQkQf__9Xx3Wj45oJ56XFSKitDenEfrmuTgBMK2bHBdtHpHJzz1JHdY5t3pHE3hnX-rWrqw6pUhdAytAXL8SaapKQTUJVAFYTiqACmWXJnD8e6FRGs1TBOvQDLx_r768LXS1G2yLpmOH_sl-5nmWUVadOzwKY01kKuwhAMhrC7FiDJL4rZQR8G6jhdFdfgz6IYI_nFDC6Jlh9ZiNMybet63HWg1tDivZ-Gwzqf4nfKhCz6CK6WKE_8hDidtSM9SUL63BKQRBwJ2HsoyBRcHyjuF5ZYUwu21VaPvLkODolqutFzCSMJ45_NChgHN7nrV-OWscCyEmllC4-AS4Mdv5PGJZmY_9-AWPb54LMYNxF2ylgu1cVr-5tFVSl7sXTuOFG3WNla165rbcQV20TFUI-9l1Z_cowitSZY-Vo5TXdFQjZQn2FLkyDUqxEzaNLRVmsJSSXmPB1VF4XtIibhcP8G2hFyYyrDreRAWvlMdp0AtuZuz7gNS9ew5ZGD_zp4mj_NjtJbmimWVKpE8sgL5g4lCizA1boXqNb4vbaCzg7X9_2_5LKIlCt4RwQWDpuhzTP9DRkUOoIrZQkR-FNAmYjxBWIWEfKYAl4QpohjLlpcyth1OmcnCT_DxVMCBfrUbdNtEBvt35cWvDx5Ve0yw2CYXe2Rr17X8FlnxM8x2co4P3PCOmgGTYJk4-6D8DcyfWYDgaxSz-qxgQwTAaTlLkwujclHAeIX8XTlOwGNhxcgWvWHKzhubGmDTUvusrVOKfXCfF3Ov3O9rgLmQP3IHvvetxFSMOznfIJtkOrVzhPZb-iFW2BpwGk_CXHVmtJvzAs0kOaN3gS6gQwcz0ZeukF_oELL-F_p6gBZlSyO96Tyo3obxH3XM_wdKBUWr5ethvXHoZNRLxQmdHNwnxkXiqysTwJmirw5ggeXKbgpeQ4M5h2R9i1husiaxccNJakny8Wv7WJTMAQPiqOjiLPcqZNiXcvMS-pkIw8F21HW-cJWeixOWL5XpmwgsrUVCRNlhW2xqHvHCJiCEnO-5n0HRwOf1FNKpWuhw6pJUfmHZxOb-noPxyVrOYxDJaScyPLKFfiQQzm0zNgZz4Zs9kvDcdLaoyByxp36vsNBbRcAulFqUr6_XtiO_SNrngjw8F2LXt1CD0sA_fIMLcynVdU1mng3LR5b-d5w0K5G4cLELpS8-g_y6QLowr8hgXL3MVpXJowWAZKfw",
+              "summary": [],
+              "status": "completed"
+            },
+            {
+              "type": "message",
+              "id": "msg_9dfed7f8-214d-497d-ad35-4120c7bf27b7",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "437",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "status": "completed"
+            },
+            {
+              "role": "user",
+              "content": "Now add 13 to X and reply with ONLY the final integer."
+            }
+          ],
+          "reasoning": {
+            "effort": "minimal"
+          },
+          "include": [
+            "reasoning.encrypted_content"
+          ],
+          "max_output_tokens": 512
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit-requests": "150",
+          "x-ratelimit-remaining-requests": "147",
+          "x-ratelimit-limit-tokens": "3000000",
+          "x-ratelimit-remaining-tokens": "2999690",
+          "x-request-id": "444180b1-de3f-410b-b8af-c5eebd10fd4a"
+        },
+        "body": {
+          "top_logprobs": 0,
+          "temperature": 1.0,
+          "top_p": 1.0,
+          "service_tier": "default",
+          "model": "muse-ember-1.1",
+          "reasoning": {
+            "effort": "minimal"
+          },
+          "background": false,
+          "tools": [],
+          "tool_choice": "auto",
+          "truncation": "disabled",
+          "id": "resp_6b1ff8db56efc790a8fb4a71",
+          "object": "response",
+          "status": "completed",
+          "created_at": 1797257434.0,
+          "completed_at": 1797257435.0,
+          "error": null,
+          "incomplete_details": null,
+          "output": [
+            {
+              "type": "reasoning",
+              "id": "rs_6b1ff8db56efc790a8fb4a71:rs_63496972-6721-47d5-8e05-d0206ef5c051",
+              "encrypted_content": "Q-PaDgEdHWQNbjZ8SfnHJ-D6atc8mbYMGsAwj58y1wdtb58ciXjxYVFgjr5MmXPrw5nOQiGLhYYqoDd7lUorC2HndX-KEL6x3Fi6RmuWnXG4ZM9X559LlAshYx2cwelKdojS-Y8wA-ng62P7LwD4GL41tITNkpcbOAkM7W4Aku5bSE-Bvgy-6B4Xzus5ZUHzSnTPTu-d6-EFa8ypwu7oQGE8GobTJjkBSGW4bG3HOQdQc_55VS1XepvUni7sYIeM_iCVHdTUBwwb3UBearcSo7lA4gdxH8vUHep1fwtCr8ui7Y53BNyvq03LcMy6Ywsym_gwlLss_BhU5QbANXHUn8Mf4rCyB2skRSZfaxaaJ3S338fh_7yUoHFaWcZjUKOblniPq6QPVH495meEBmXIKy3Wrlogz4bULefibZiDBA3KFhlEhuWtMvNo4SVyPWOPuvIHzQdNJjRS0FhifPDEGfNcaDia0MMKmnj4hW9FZr_tc7d8iRtjEDZntFFP_BZC7TR5c3ZVkc6FLGIht4zXMp6ZS30pq0maGdGtwq3m7DCM_EMjZtZ8RP7M9u5n7KcokXGsD9SkGnGf_FS9Car32XF4FCfjl1xVHazyul1JvRTOgmWPi7OA4L1Maxg0J3cDQ3QC6IgNvrRWGI2jEALCBIrcRrzKQRWjmamJaa8ZAQPoFSqAsGF-xpmORpY3ybkrH1BzUXe3xHXdiyoyc5jpXTobKJt0bc5Goxa0kUj-i0PyCXdtlC_LyF3zP9DOkZsnFhD8y0gDQgfSjUVC3jgnOJtTBYcNPp7ZIiWDyMZsEBXelchRN7VOxVB5TxY3IPqGly_2VAwxgxI6gvYTSoPrtgAnfEgKIxEn7rtfS52maIXz56sNYtHjD6VieACygzU42ZSPl8WzPiKCb_9hODt-sUCJAbcXv1tshGWaHtZ5MBxsh35wmP6-UHHFsFrZIFuA35jWSYgqYjnWqmBNQ_9RGMSyRmfO21iFbAheGupMaDnl1HQPjcBA_jO5eVqdVEboxo7q8da-W6Ze7rL4KqaQlGD5mSySohbBO1HzjNlc8IBE8E5GfHXq1pmnpqr1ZNfXTJWwOuFdO85zh_LqUe6Soksru5faTuu9DEAT1h1b23bnrxC6t9aID7_Zs6Fenf1b0kBUwvl5OGh2QuqV4ZAMeH3rN9BMoWaCJ9o0uw2c2qEBPzTmbAJirrJOX2NrKYQIm0BSxtiWaNGHgXKveGFfcCSE4GiniDXoT648KBDjEanbcQ15MrZYufjr584WuefL4i5W2NGSMxrS7auRz_FKDhqRog-X0uaKvB_5GKSmPmCLaDhzMtz1HeJApQGpDCa5_hmwFlBBgOp0knxRci6VVmUT-KC7TuSPxZSNUQKuWOOVIuHuLP8vwgc27n5VP9akqc8o_cy7tA5gW-nwlg",
+              "summary": [],
+              "status": "completed"
+            },
+            {
+              "type": "message",
+              "id": "msg_e619101a-805e-4b80-a0e1-53dfdbf22119",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "450",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "status": "completed"
+            }
+          ],
+          "instructions": null,
+          "usage": {
+            "input_tokens": 194,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 33,
+            "output_tokens_details": {
+              "reasoning_tokens": 23
+            },
+            "total_tokens": 227
+          },
+          "parallel_tool_calls": true,
+          "store": true,
+          "max_output_tokens": 512
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/responses",
+    "headers": {
+      "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+      "Content-Type": "application/json",
+      "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+    },
+    "body": {
+      "model": "muse-ember-1.1",
+      "input": "Reply with the exact string: META_RESPONSES_OK",
+      "reasoning": {
+        "effort": "minimal"
+      },
+      "max_output_tokens": 256
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-ratelimit-limit-requests": "150",
+      "x-ratelimit-remaining-requests": "150",
+      "x-ratelimit-limit-tokens": "3000000",
+      "x-ratelimit-remaining-tokens": "3000000",
+      "x-request-id": "621fdf84-9cb7-4d9a-8a6d-909bb89047e3"
+    },
+    "body": {
+      "top_logprobs": 0,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "service_tier": "default",
+      "model": "muse-ember-1.1",
+      "reasoning": {
+        "effort": "minimal"
+      },
+      "background": false,
+      "tools": [],
+      "tool_choice": "auto",
+      "truncation": "disabled",
+      "id": "resp_6b1ff8d4d6eaff7e2a474f3c",
+      "object": "response",
+      "status": "completed",
+      "created_at": 1797257428.0,
+      "completed_at": 1797257428.0,
+      "error": null,
+      "incomplete_details": null,
+      "output": [
+        {
+          "type": "reasoning",
+          "id": "rs_6b1ff8d4d6eaff7e2a474f3c:rs_65ea154c-524c-4708-bfb4-a547820431b9",
+          "summary": [],
+          "status": "completed"
+        },
+        {
+          "type": "message",
+          "id": "msg_8c3fac96-7546-41ac-bf72-236fffb8745a",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "META_RESPONSES_OK",
+              "annotations": [],
+              "logprobs": []
+            }
+          ],
+          "status": "completed"
+        }
+      ],
+      "instructions": null,
+      "usage": {
+        "input_tokens": 19,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 40,
+        "output_tokens_details": {
+          "reasoning_tokens": 26
+        },
+        "total_tokens": 59
+      },
+      "parallel_tool_calls": true,
+      "store": true,
+      "max_output_tokens": 256
+    }
+  }
+}

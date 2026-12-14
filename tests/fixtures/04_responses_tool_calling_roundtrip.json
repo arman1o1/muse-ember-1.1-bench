@@ -1,0 +1,302 @@
+{
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+        },
+        "body": {
+          "model": "muse-ember-1.1",
+          "input": "What is the weather in Indore right now? Call get_weather.",
+          "tools": [
+            {
+              "type": "function",
+              "name": "get_weather",
+              "description": "Get current weather for a city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "reasoning": {
+            "effort": "minimal"
+          },
+          "max_output_tokens": 512
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit-requests": "150",
+          "x-ratelimit-remaining-requests": "145",
+          "x-ratelimit-limit-tokens": "3000000",
+          "x-ratelimit-remaining-tokens": "2999463",
+          "x-request-id": "3aeda2b5-c380-4c9f-afe1-ddcfbc994b52"
+        },
+        "body": {
+          "top_logprobs": 0,
+          "temperature": 1.0,
+          "top_p": 1.0,
+          "service_tier": "default",
+          "model": "muse-ember-1.1",
+          "reasoning": {
+            "effort": "minimal"
+          },
+          "background": false,
+          "tools": [
+            {
+              "type": "function",
+              "name": "get_weather",
+              "description": "Get current weather for a city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "tool_choice": "auto",
+          "truncation": "disabled",
+          "id": "resp_6b1ff8dc78bfc289b4224d25",
+          "object": "response",
+          "status": "completed",
+          "created_at": 1797257436.0,
+          "completed_at": 1797257436.0,
+          "error": null,
+          "incomplete_details": null,
+          "output": [
+            {
+              "type": "reasoning",
+              "id": "rs_6b1ff8dc78bfc289b4224d25:rs_ae86dd7f-3d29-4686-83cc-6ec2e7b70396",
+              "summary": [],
+              "status": "completed"
+            },
+            {
+              "type": "message",
+              "id": "rs_ec04b985-a1e3-4f7d-bf87-90b2e3e0a9ff",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "I'll check the current weather in Indore for you.",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "phase": "commentary",
+              "status": "completed"
+            },
+            {
+              "type": "function_call",
+              "id": "fc_96cb71c1-cebc-4bab-b6da-251093c7ce0a",
+              "call_id": "call_96cb71c1-cebc-4bab-b6da-251093c7ce0a",
+              "name": "get_weather",
+              "arguments": "{\"city\":\"Indore\"}",
+              "status": "completed"
+            }
+          ],
+          "instructions": null,
+          "usage": {
+            "input_tokens": 484,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 86,
+            "output_tokens_details": {
+              "reasoning_tokens": 18
+            },
+            "total_tokens": 570
+          },
+          "parallel_tool_calls": true,
+          "store": true,
+          "max_output_tokens": 512
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/responses",
+        "headers": {
+          "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+        },
+        "body": {
+          "model": "muse-ember-1.1",
+          "input": [
+            {
+              "role": "user",
+              "content": "What is the weather in Indore right now? Call get_weather."
+            },
+            {
+              "type": "reasoning",
+              "id": "rs_6b1ff8dc78bfc289b4224d25:rs_ae86dd7f-3d29-4686-83cc-6ec2e7b70396",
+              "summary": [],
+              "status": "completed"
+            },
+            {
+              "type": "message",
+              "id": "rs_ec04b985-a1e3-4f7d-bf87-90b2e3e0a9ff",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "I'll check the current weather in Indore for you.",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "phase": "commentary",
+              "status": "completed"
+            },
+            {
+              "type": "function_call",
+              "id": "fc_96cb71c1-cebc-4bab-b6da-251093c7ce0a",
+              "call_id": "call_96cb71c1-cebc-4bab-b6da-251093c7ce0a",
+              "name": "get_weather",
+              "arguments": "{\"city\":\"Indore\"}",
+              "status": "completed"
+            },
+            {
+              "type": "function_call_output",
+              "call_id": "call_96cb71c1-cebc-4bab-b6da-251093c7ce0a",
+              "output": "{\"city\": \"Indore\", \"temp_c\": 26, \"condition\": \"Clear\"}"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "name": "get_weather",
+              "description": "Get current weather for a city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "reasoning": {
+            "effort": "minimal"
+          },
+          "max_output_tokens": 512
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit-requests": "150",
+          "x-ratelimit-remaining-requests": "145",
+          "x-ratelimit-limit-tokens": "3000000",
+          "x-ratelimit-remaining-tokens": "2998893",
+          "x-request-id": "22e2b9b0-7070-4155-a38b-08e5b1d8b2ce"
+        },
+        "body": {
+          "top_logprobs": 0,
+          "temperature": 1.0,
+          "top_p": 1.0,
+          "service_tier": "default",
+          "model": "muse-ember-1.1",
+          "reasoning": {
+            "effort": "minimal"
+          },
+          "background": false,
+          "tools": [
+            {
+              "type": "function",
+              "name": "get_weather",
+              "description": "Get current weather for a city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false
+              }
+            }
+          ],
+          "tool_choice": "auto",
+          "truncation": "disabled",
+          "id": "resp_6b1ff8de07e33473dfb94806",
+          "object": "response",
+          "status": "completed",
+          "created_at": 1797257438.0,
+          "completed_at": 1797257438.0,
+          "error": null,
+          "incomplete_details": null,
+          "output": [
+            {
+              "type": "reasoning",
+              "id": "rs_6b1ff8de07e33473dfb94806:rs_6a0a61b0-b3c5-441b-b3e3-48bf2eaec236",
+              "summary": [],
+              "status": "completed"
+            },
+            {
+              "type": "message",
+              "id": "msg_51d368b9-82fc-4150-8b3f-3c4724f21fcb",
+              "role": "assistant",
+              "content": [
+                {
+                  "type": "output_text",
+                  "text": "The current weather in **Indore** is **26°C and Clear**.",
+                  "annotations": [],
+                  "logprobs": []
+                }
+              ],
+              "status": "completed"
+            }
+          ],
+          "instructions": null,
+          "usage": {
+            "input_tokens": 593,
+            "input_tokens_details": {
+              "cached_tokens": 0
+            },
+            "output_tokens": 27,
+            "output_tokens_details": {
+              "reasoning_tokens": 3
+            },
+            "total_tokens": 620
+          },
+          "parallel_tool_calls": true,
+          "store": true,
+          "max_output_tokens": 512
+        }
+      }
+    }
+  ]
+}

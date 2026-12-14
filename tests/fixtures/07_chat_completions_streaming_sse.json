@@ -1,0 +1,111 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/chat/completions",
+    "headers": {
+      "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+      "Content-Type": "application/json",
+      "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+    },
+    "body": {
+      "model": "muse-ember-1.1",
+      "messages": [
+        {
+          "role": "user",
+          "content": "List 3 planets separated by commas."
+        }
+      ],
+      "max_tokens": 512,
+      "stream": true,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "text/event-stream",
+      "x-ratelimit-limit-requests": "150",
+      "x-ratelimit-remaining-requests": "149",
+      "x-ratelimit-limit-tokens": "3000000",
+      "x-ratelimit-remaining-tokens": "3000000",
+      "x-request-id": "99745450-2839-4e81-9a8b-fcca5fd4dc88"
+    },
+    "sse_event_count": 4,
+    "sse_events": [
+      {
+        "event": null,
+        "data": {
+          "id": "chatcmpl-01a274eb-9aab-716a-bf02-a983bb1dc446",
+          "choices": [
+            {
+              "delta": {
+                "content": "Mercury",
+                "role": "assistant"
+              },
+              "finish_reason": null,
+              "index": 0
+            }
+          ],
+          "created": 1797257927,
+          "model": "muse-ember-1.1",
+          "service_tier": "default",
+          "object": "chat.completion.chunk"
+        }
+      },
+      {
+        "event": null,
+        "data": {
+          "id": "chatcmpl-01a274eb-9aab-716a-bf02-a983bb1dc446",
+          "choices": [
+            {
+              "delta": {
+                "content": ", Venus, Earth"
+              },
+              "finish_reason": null,
+              "index": 0
+            }
+          ],
+          "created": 1797257927,
+          "model": "muse-ember-1.1",
+          "service_tier": "default",
+          "object": "chat.completion.chunk"
+        }
+      },
+      {
+        "event": null,
+        "data": {
+          "id": "chatcmpl-01a274eb-9aab-716a-bf02-a983bb1dc446",
+          "choices": [
+            {
+              "delta": {},
+              "finish_reason": "stop",
+              "index": 0
+            }
+          ],
+          "created": 1797257927,
+          "model": "muse-ember-1.1",
+          "service_tier": "default",
+          "object": "chat.completion.chunk",
+          "usage": {
+            "completion_tokens": 230,
+            "prompt_tokens": 16,
+            "total_tokens": 246,
+            "completion_tokens_details": {
+              "reasoning_tokens": 215
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      },
+      {
+        "event": null,
+        "data": "[DONE]"
+      }
+    ],
+    "raw_sse": "data: {\"id\":\"chatcmpl-01a274eb-9aab-716a-bf02-a983bb1dc446\",\"choices\":[{\"delta\":{\"content\":\"Mercury\",\"role\":\"assistant\"},\"finish_reason\":null,\"index\":0}],\"created\":1797257927,\"model\":\"muse-ember-1.1\",\"service_tier\":\"default\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"id\":\"chatcmpl-01a274eb-9aab-716a-bf02-a983bb1dc446\",\"choices\":[{\"delta\":{\"content\":\", Venus, Earth\"},\"finish_reason\":null,\"index\":0}],\"created\":1797257927,\"model\":\"muse-ember-1.1\",\"service_tier\":\"default\",\"object\":\"chat.completion.chunk\"}\n\ndata: {\"id\":\"chatcmpl-01a274eb-9aab-716a-bf02-a983bb1dc446\",\"choices\":[{\"delta\":{},\"finish_reason\":\"stop\",\"index\":0}],\"created\":1797257927,\"model\":\"muse-ember-1.1\",\"service_tier\":\"default\",\"object\":\"chat.completion.chunk\",\"usage\":{\"completion_tokens\":230,\"prompt_tokens\":16,\"total_tokens\":246,\"completion_tokens_details\":{\"reasoning_tokens\":215},\"prompt_tokens_details\":{\"cached_tokens\":0}}}\n\ndata: [DONE]\n\n"
+  }
+}

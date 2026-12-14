@@ -1,0 +1,61 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/messages",
+    "headers": {
+      "x-api-key": "REDACTED_MODEL_API_KEY",
+      "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+      "anthropic-version": "2023-06-01",
+      "Content-Type": "application/json",
+      "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+    },
+    "body": {
+      "model": "muse-ember-1.1",
+      "max_tokens": 256,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Reply with the exact string: META_MESSAGES_OK"
+        }
+      ]
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-ratelimit-limit-requests": "150",
+      "x-ratelimit-remaining-requests": "138",
+      "x-ratelimit-limit-tokens": "3000000",
+      "x-ratelimit-remaining-tokens": "2996353",
+      "x-request-id": "860e5bb4-b262-4db2-bd68-f5e1b23c20d4"
+    },
+    "body": {
+      "content": [
+        {
+          "data": "Q-PaDgFxZx4RXw2Bmwx5SRQkAgMPRbVi7qvb2eBoK4hT5C0dfM9-RsdILTnuJHc1ldyt6Tk34U9R6UDqhrynpX4H0rIdSJvPYzslcmTL-SI6VUY4AM6uIq8732T2jwYdECBKue5BmLccdH0B49ilY_NDG9Ukhj7hgEbP9NLActFdRvLaQy20NPUwwvCiF7q7ys5wVdp0u0LXBnNPrEwKeMuUfimuK4OmFnbCx-MEM1ez0axVsbr1mkNjDv9OujsBhdSggRAkkhKjZ1NAZOqgfkPtBygac2IcJ3NZYrBm0Z5boooKtQc7hses1AmhbehBWvoTdUOjk-6jaqHDYJWX_o_huFOhzbnl8VZNFWGeIcWx0igZHKcmOzhfH543LLg_Rfm4l847tGFpAMzSyo3OeR8L-Za0YGmTkWOttAmQAP2e8lczlu7vjzNYCk_DiVsjJgMu82hlTGKrviwWwdzONX5U7pJpRIw18kDA9kfLGNFz4eCSRLvpKh0gnivlX3wTchvMiiyldCtFkFClSq7hIJ3zP6dobuBvQU1ZfeW7uMUIS9i19MbLV3a4vLdt3FUcBcZClW1AuNfhXarizyQV4tCvwO8Vp0NEoyiSYkz8lDbnVqHbP37230pBBMuxCs0SJLVMtdRMQkxHETkxuRHYbo4TGwbKVImMV2mcBUETHHSyZ-q1Q9m3n-VhHynYX4dJcxGpPH_heLw2tXSwq3wlzSynFRnWmsF4eq20lzL4gP4SptC7TNtNtxNfVo8hVUNbyODPnB1w7o2GBoUZFdA0_cMOKHXdYiFOdZK44FYhjH4vYimhSlPCFsiiU2MdAMqbAeEXCo8EODqkUUuyriY01Q97-G-37PMkUg-c0BXJ8lTH71cOiHh-KluvQJ5kGvXEAQTr9EVkSWhXoB4TphEk1WoJP_yrmtCYNLOi4kYptZE2lIJngIf_ValZ4aeDxUPUNTse4PelX4JKNZ1ibZEabDWVkt7zvUp9dK0MQiH5ck_xVeFtUUI6r9Le6Hj_3NXP-GsfYcDw6cK8347ZyN4RVeZDrNVspej4lp8SE-1M41YcZNZU44c5S8IH58drkgjRStJZ8ZqZ5_NDt1ap5v4t4z_QkmbAgWLffjTK-4XbTytIo0eL6xfRxEnAnnqaPtq9cNiEWvGJMQZb7rUFb0MIhvAZm-cAirOPamqjFN8AZQN6Lv0Kbi6s3hGSLhWngYsTidpE26sQXoDNn4Q7TNCkWJJ7xihGtglmQnBYAYC7DutB59tAE5eD_10L62lrsGf_vWql1viamhjTTeHg5TPTDVB_OrIVSqiC8nWc_37TSSQxMGYtUKHnlX-GVdOeuZk70HsSyAbcDd7PbFn4CFSEuKDzbjvupOfhBIL86bP6yJaFrvtUkca-hpRM1XZEXD2viHYBzcQIPyltOTsERw",
+          "type": "redacted_thinking"
+        },
+        {
+          "text": "META_MESSAGES_OK",
+          "type": "text"
+        }
+      ],
+      "id": "msg_6b1ff8eb6f1936cda83d45b0",
+      "model": "muse-ember-1.1",
+      "role": "assistant",
+      "stop_reason": "end_turn",
+      "stop_sequence": null,
+      "type": "message",
+      "usage": {
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 17,
+        "output_tokens": 114,
+        "output_tokens_details": {
+          "thinking_tokens": 102
+        }
+      }
+    }
+  }
+}

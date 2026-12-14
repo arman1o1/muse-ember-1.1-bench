@@ -1,0 +1,33 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/responses",
+    "headers": {
+      "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+      "Content-Type": "application/json",
+      "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+    },
+    "body": {
+      "model": "muse-ember-1.1",
+      "input": "hi",
+      "reasoning": {
+        "effort": "none"
+      }
+    }
+  },
+  "response": {
+    "status_code": 400,
+    "headers": {
+      "content-type": "application/json",
+      "x-request-id": "23f4c6fd-24ed-4c41-9713-ce4827fa5c7b"
+    },
+    "body": {
+      "error": {
+        "code": null,
+        "message": "reasoning_effort 'none' is not supported for model 'muse-ember-1.1'. Supported values: [minimal, low, medium, high, xhigh, max]",
+        "param": "reasoning.effort",
+        "type": "invalid_request_error"
+      }
+    }
+  }
+}

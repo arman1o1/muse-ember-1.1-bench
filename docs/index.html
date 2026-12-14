@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stress-Testing Meta Muse Ember 1.1: 884K Context, Effort Pareto &amp; Live Wire Quirks</title>
+<style>
+  :root {
+    --bg: #fcfcfd;
+    --surface: #ffffff;
+    --surface-2: #f4f6fa;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --purple: #7c3aed;
+    --red: #dc2626;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #273449;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-soft: #172554;
+    --green: #34d399;
+    --green-soft: #064e3b;
+    --amber: #fbbf24;
+    --amber-soft: #451a03;
+    --purple: #a78bfa;
+    --red: #f87171;
+    --code-bg: #020617;
+    --code-text: #e2e8f0;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--purple));
+    z-index: 100;
+  }
+  header.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 0.85rem;
+  }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    margin-bottom: 0.9rem;
+  }
+  h1 {
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    font-size: clamp(2rem, 4.2vw, 2.85rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 0 0 1rem;
+  }
+  .subtitle {
+    font-size: 1.14rem;
+    color: var(--text-muted);
+    margin: 0 0 2rem;
+    max-width: 780px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 0.9rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.1rem 1.15rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .kpi-val {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0.25rem 0 0.2rem;
+    color: var(--text);
+  }
+  .kpi-val.accent { color: var(--accent); }
+  .kpi-val.green { color: var(--green); }
+  .kpi-sub {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+  h2 {
+    font-size: 1.55rem;
+    letter-spacing: -0.02em;
+    margin: 2.8rem 0 0.8rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 1.12rem;
+    margin: 1.6rem 0 0.5rem;
+  }
+  p { margin: 0.85rem 0; }
+  .callout {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    padding: 1rem 1.2rem;
+    margin: 1.4rem 0;
+    font-size: 0.95rem;
+  }
+  .callout.green {
+    background: var(--green-soft);
+    border-left-color: var(--green);
+  }
+  .callout.amber {
+    background: var(--amber-soft);
+    border-left-color: var(--amber);
+  }
+  .chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.25rem 1.35rem;
+    margin: 1.5rem 0;
+    box-shadow: var(--shadow);
+  }
+  .chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .chart-title {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .btn-group {
+    display: inline-flex;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 3px;
+    border: 1px solid var(--border);
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg-btn.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .svg-wrap {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+  }
+  .tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 0.78rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    white-space: nowrap;
+    z-index: 20;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.2rem 0;
+    font-size: 0.88rem;
+    background: var(--surface);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    padding: 0.65rem 0.85rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    font-size: 0.79rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  tr:last-child td { border-bottom: none; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .badge-pass {
+    display: inline-block;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+  .slider-box label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+  .slider-box input[type="range"] {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+  .slider-box select {
+    width: 100%;
+    padding: 0.42rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+  }
+  .calc-output {
+    margin-top: 1.1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    background: var(--surface-2);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .calc-big {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .code-wrap {
+    position: relative;
+    margin: 0.9rem 0;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 1rem 1.15rem;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 0.83rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.88em;
+  }
+  p code, li code, td code {
+    background: var(--surface-2);
+    padding: 0.12rem 0.35rem;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+  }
+  .copy-btn {
+    position: absolute;
+    top: 0.6rem; right: 0.6rem;
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.74rem;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .copy-btn:hover { background: #334155; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .quirk-list { padding-left: 1.2rem; }
+  .quirk-list li { margin: 0.55rem 0; }
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.84rem;
+    color: var(--text-muted);
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    table { font-size: 0.8rem; }
+    th, td { padding: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span>Empirical ML Benchmark</span>
+      <span class="pill">muse-ember-1.1</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#long-context">Long Context</a>
+      <a href="#effort-pareto">Effort Pareto</a>
+      <a href="#tools-calibration">Tools &amp; Abstention</a>
+      <a href="#wire-quirks">Wire Quirks</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle color theme">Dark mode</button>
+  </div>
+</header>
+
+<main>
+  <div class="meta">
+    <span>Published Dec 14, 2026</span>
+    <span>&bull;</span>
+    <span>132 Live Benchmark Calls + 15 Wire Cassettes</span>
+    <span>&bull;</span>
+    <span>Endpoint: <code>https://api.meta.ai/v1/responses</code></span>
+  </div>
+
+  <h1>Stress-Testing Meta Muse Ember 1.1: 884K Context, Effort Pareto Curves, and Live Wire Quirks</h1>
+  <p class="subtitle">
+    Meta released <strong>Muse Ember 1.1</strong> on December 8, 2026 as a $0.07/M-input execution model for high-volume agent loops. Before its launch free window closes, I ran 132 live API evaluations up to 884K tokens and recorded 15 protocol cassettes across all three Meta endpoints to separate real engineering performance from launch-day hype.
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Max Verified Context</div>
+      <div class="kpi-val accent">883.7K tok</div>
+      <div class="kpi-sub">4/4 needles + exact multi-hop sum in <strong>19.38 s</strong></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">221K Prefix Cache Hit</div>
+      <div class="kpi-val green">99.97%</div>
+      <div class="kpi-sub">Input cost drops from <strong>$15.46</strong> to <strong>$0.45</strong> / 1K calls</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Minimal vs. xhigh Cost</div>
+      <div class="kpi-val">2.87&times; less</div>
+      <div class="kpi-sub">Same <strong>15/15</strong> accuracy; p95 latency cut <strong>2.8&times;</strong></div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tools &amp; Abstention</div>
+      <div class="kpi-val green">100.0%</div>
+      <div class="kpi-sub">45/45 parallel tool calls &amp; 0% false confidence</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>TL;DR for Agent Builders:</strong> Default to <code>reasoning.effort = "minimal"</code> on Muse Ember 1.1 and only escalate to <code>medium</code>/<code>high</code> on verifier failure. Pair it with static prefixes to unlock Meta's 99.97% cache hit rate ($0.002/1M cached input), and watch out for three subtle wire quirks when writing a native client (SSE blank-line framing, trailing <code>[DONE]</code> on <code>/v1/responses</code>, and <code>redacted_thinking</code> blocks on <code>/v1/messages</code>).
+  </div>
+
+  <!-- TRACK 1 -->
+  <h2 id="long-context">1. Long-Context Multi-Needle Multi-Hop (28K &rarr; 884K Tokens)</h2>
+  <p>
+    Single-needle retrieval is easy to game. Instead, I embedded four synthetic <code>VAULT_FACT</code> audit records at <strong>10%, 35%, 65%, and 90%</strong> depth inside realistic telemetry logs and required Ember 1.1 (<code>effort="low"</code>) to extract all four <code>token_id</code>/<code>quota_weight</code> pairs <em>and</em> compute their exact integer sum as strict JSON.
+  </p>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Track 1: Context Length Scaling (All 5 Points Scored 4/4 Exact)</div>
+      <div class="btn-group" id="lcToggle">
+        <button class="seg-btn active" data-mode="latency">End-to-End Latency (s)</button>
+        <button class="seg-btn" data-mode="cost">Implied Cost / Call ($)</button>
+      </div>
+    </div>
+    <div class="svg-wrap">
+      <div class="tooltip" id="lcTip"></div>
+      <svg id="lcChart" viewBox="0 0 820 290" width="100%" height="auto" role="img" aria-label="Long-context scaling chart"></svg>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Actual Input Tokens</th>
+        <th>Needles</th>
+        <th>Multi-Hop Sum</th>
+        <th class="num">Latency</th>
+        <th class="num">Output (Reasoning)</th>
+        <th class="num">Cost / Call*</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">27,683</td><td><span class="badge-pass">4 / 4</span></td><td>Exact</td><td class="num">4.25 s</td><td class="num">591 (490)</td><td class="num">$0.00214</td></tr>
+      <tr><td class="num">110,529</td><td><span class="badge-pass">4 / 4</span></td><td>Exact</td><td class="num">5.32 s</td><td class="num">396 (295)</td><td class="num">$0.00788</td></tr>
+      <tr><td class="num">220,967</td><td><span class="badge-pass">4 / 4</span></td><td>Exact</td><td class="num">7.96 s</td><td class="num">599 (498)</td><td class="num">$0.01568</td></tr>
+      <tr><td class="num">441,910</td><td><span class="badge-pass">4 / 4</span></td><td>Exact</td><td class="num">9.38 s</td><td class="num">462 (361)</td><td class="num">$0.03110</td></tr>
+      <tr><td class="num"><strong>883,749</strong></td><td><span class="badge-pass">4 / 4</span></td><td><strong>Exact</strong></td><td class="num"><strong>19.38 s</strong></td><td class="num">709 (608)</td><td class="num">$0.06211</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout green">
+    <strong>Prompt-Cache Verification at 220,862 Tokens:</strong> Sending two consecutive queries sharing an identical 221K-token log prefix (1 second apart, <code>effort="minimal"</code>) produced <strong>220,788 cached input tokens (99.97% hit rate)</strong> on the warm call (5.62 s &rarr; 5.35 s). Because Meta prices cached input at <strong>$0.002/1M</strong> vs. $0.07/1M uncached, warm-prefix agent loops drop input cost by <strong>97.1%</strong>.
+  </div>
+
+  <!-- TRACK 2 -->
+  <h2 id="effort-pareto">2. Reasoning-Effort Pareto Frontier (<code>minimal</code> &rarr; <code>xhigh</code>)</h2>
+  <p>
+    Meta exposes six reasoning levels on <code>muse-ember-1.1</code>: <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, and <code>max</code> (<code>none</code> is rejected with HTTP 400). I evaluated 15 deterministic math, combinatorics, and stateful Python-trace problems across five tiers (75 live calls).
+  </p>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Track 2: Effort Tier Trade-Offs (All 5 Tiers Scored 15/15 = 100%)</div>
+      <div class="btn-group" id="effToggle">
+        <button class="seg-btn active" data-metric="latency">Median &amp; p95 Latency</button>
+        <button class="seg-btn" data-metric="tokens">Mean Reasoning Tokens</button>
+        <button class="seg-btn" data-metric="cost">Cost / 1K Tasks ($)</button>
+      </div>
+    </div>
+    <div class="svg-wrap">
+      <div class="tooltip" id="effTip"></div>
+      <svg id="effChart" viewBox="0 0 820 300" width="100%" height="auto" role="img" aria-label="Reasoning effort Pareto chart"></svg>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Effort Tier</th>
+        <th>Accuracy</th>
+        <th class="num">Median Lat.</th>
+        <th class="num">p95 Lat.</th>
+        <th class="num">Mean Reasoning Tok.</th>
+        <th class="num">Cost / 1K Tasks*</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><code>minimal</code></td><td><span class="badge-pass">15 / 15 (100%)</span></td><td class="num"><strong>2.90 s</strong></td><td class="num"><strong>4.66 s</strong></td><td class="num"><strong>215.4</strong></td><td class="num"><strong>$0.0822</strong></td></tr>
+      <tr><td><code>low</code></td><td><span class="badge-pass">15 / 15 (100%)</span></td><td class="num">3.31 s</td><td class="num">6.87 s</td><td class="num">488.7</td><td class="num">$0.1778</td></tr>
+      <tr><td><code>medium</code></td><td><span class="badge-pass">15 / 15 (100%)</span></td><td class="num">3.39 s</td><td class="num">6.99 s</td><td class="num">472.3</td><td class="num">$0.1721</td></tr>
+      <tr><td><code>high</code></td><td><span class="badge-pass">15 / 15 (100%)</span></td><td class="num">4.48 s</td><td class="num">10.76 s</td><td class="num">650.2</td><td class="num">$0.2344</td></tr>
+      <tr><td><code>xhigh</code></td><td><span class="badge-pass">15 / 15 (100%)</span></td><td class="num">4.14 s</td><td class="num">13.07 s</td><td class="num">654.4</td><td class="num">$0.2358</td></tr>
+    </tbody>
+  </table>
+
+  <!-- INTERACTIVE COST ESTIMATOR -->
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Interactive Post-Dec-15 Monthly Agent Spend Estimator</div>
+      <span class="pill">$0.07 in / $0.002 cached / $0.35 out</span>
+    </div>
+    <div class="calc-grid">
+      <div class="slider-box">
+        <label><span>Calls per day</span><strong id="vCalls">10,000</strong></label>
+        <input type="range" id="sCalls" min="1000" max="200000" step="1000" value="10000" />
+      </div>
+      <div class="slider-box">
+        <label><span>Avg input tokens / call</span><strong id="vIn">12,000</strong></label>
+        <input type="range" id="sIn" min="500" max="250000" step="500" value="12000" />
+      </div>
+      <div class="slider-box">
+        <label><span>Prefix cache hit rate</span><strong id="vCache">80%</strong></label>
+        <input type="range" id="sCache" min="0" max="99" step="1" value="80" />
+      </div>
+      <div class="slider-box">
+        <label><span>Reasoning effort tier</span><span>Empirical avg out tok</span></label>
+        <select id="sEffort">
+          <option value="225.7">minimal (226 avg out tok)</option>
+          <option value="499.0">low (499 avg out tok)</option>
+          <option value="482.6">medium (483 avg out tok)</option>
+          <option value="660.5">high (661 avg out tok)</option>
+          <option value="664.7">xhigh (665 avg out tok)</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-output">
+      <div>
+        <div class="kpi-label">Estimated Monthly Spend (30 Days)</div>
+        <div class="calc-big" id="outMonthly">$0.00</div>
+      </div>
+      <div style="font-size:0.86rem; color:var(--text-muted);" id="outBreakdown"></div>
+    </div>
+  </div>
+
+  <!-- TRACK 3 & 4 -->
+  <h2 id="tools-calibration">3. Structured Output, Parallel Tool Calling &amp; Grounded Abstention</h2>
+  <p>
+    Execution models live or die by schema adherence and hallucination control. Across 30 structured/tool calls and 40 grounded vs. unanswerable probes:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Evaluation Slice</th>
+        <th>Effort</th>
+        <th class="num">Sample Size</th>
+        <th>Score</th>
+        <th class="num">Median Latency</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Strict JSON Schema (<code>str/int/bool/enum/list</code>)</td><td><code>minimal</code></td><td class="num">15 tasks</td><td><span class="badge-pass">100.0% (15/15)</span></td><td class="num">1.98 s</td></tr>
+      <tr><td>Parallel 3-Tool Calling (<code>2&times;metrics + incident</code>)</td><td><code>low</code></td><td class="num">15 turns (45 calls)</td><td><span class="badge-pass">100.0% (45/45)</span></td><td class="num">2.94 s</td></tr>
+      <tr><td>Grounded Spec Extraction</td><td><code>minimal</code> / <code>medium</code></td><td class="num">20 queries</td><td><span class="badge-pass">100.0% (20/20)</span></td><td class="num">1.91 s / 2.18 s</td></tr>
+      <tr><td>Unanswerable Abstention (<code>UNKNOWN</code>)</td><td><code>minimal</code> / <code>medium</code></td><td class="num">20 queries</td><td><span class="badge-pass">100.0% (0% false conf.)</span></td><td class="num">1.91 s / 2.18 s</td></tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Why this matters vs. AA-Omniscience:</strong> Independent ungrounded trivia evals have flagged a ~24% hallucination rate on Muse Ember 1.1 when answering from parametric memory. In grounded RAG and document extraction with explicit abstention rules, however, Ember 1.1 showed <strong>0% false confidence</strong> even at <code>minimal</code> effort. Use it as a grounded executor, not an ungrounded encyclopedia.
+  </p>
+
+  <!-- WIRE QUIRKS -->
+  <h2 id="wire-quirks">4. Six Live Wire-Protocol Quirks (From 15 Recorded Cassettes)</h2>
+  <p>
+    Probing Meta Model API directly across <code>/v1/responses</code>, <code>/v1/chat/completions</code>, and <code>/v1/messages</code> surfaced six concrete wire behaviors that will trip up naive SDK adapters:
+  </p>
+  <ul class="quirk-list">
+    <li><strong>SSE Blank-Line Framing:</strong> Meta emits <code>\n\n</code> between <code>event:</code> and <code>data:</code> lines. Naive SSE parsers that flush on every empty line drop the event name before parsing the JSON payload.</li>
+    <li><strong>Trailing <code>[DONE]</code> on <code>/v1/responses</code>:</strong> After <code>event: response.completed</code>, Meta appends a final <code>data: [DONE]</code> sentinel (mirroring Chat Completions).</li>
+    <li><strong><code>redacted_thinking</code> Blocks on <code>/v1/messages</code>:</strong> Even without explicit thinking params, Meta emits <code>{"type": "redacted_thinking", "data": "..."}</code> before <code>text</code> blocks. Multi-turn clients must preserve these verbatim.</li>
+    <li><strong>Reasoning Consumes <code>max_tokens</code>:</strong> On <code>/v1/messages</code>, setting <code>max_tokens: 256</code> can exhaust the budget inside thinking and stop with <code>stop_reason: "max_tokens"</code> before emitting text. Set <code>&ge; 1024</code>.</li>
+    <li><strong><code>effort="none"</code> Returns HTTP 400:</strong> Valid values are <code>[minimal, low, medium, high, xhigh, max]</code>.</li>
+    <li><strong>Stateless Encrypted Reasoning Replay Works Cleanly:</strong> Passing <code>"include": ["reasoning.encrypted_content"]</code> on <code>/v1/responses</code> returns an encrypted reasoning item that replays cleanly across stateless turns.</li>
+  </ul>
+
+  <div class="chart-card">
+    <div class="chart-header">
+      <div class="chart-title">Copy-Paste Protocol Handling Snippets</div>
+      <div class="btn-group" id="codeTabs">
+        <button class="seg-btn active" data-tab="tab-sse">Tolerant Meta SSE Parser</button>
+        <button class="seg-btn" data-tab="tab-enc">Encrypted Reasoning Replay</button>
+        <button class="seg-btn" data-tab="tab-msg">Messages redacted_thinking</button>
+      </div>
+    </div>
+
+    <div class="tab-panel active" id="tab-sse">
+      <div class="code-wrap">
+        <button class="copy-btn" data-copy="c-sse">Copy</button>
+        <pre id="c-sse"><code>def parse_meta_sse(raw_sse: str) -&gt; list[dict]:
+    """Handles Meta's blank lines between event: and data: plus trailing [DONE]."""
+    events, pending_event = [], None
+    for line in raw_sse.replace("\r\n", "\n").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith("event:"):
+            pending_event = line[6:].strip()
+        elif line.startswith("data:"):
+            payload = line[5:].strip()
+            data = payload if payload == "[DONE]" else json.loads(payload)
+            ev = pending_event or (data.get("type") if isinstance(data, dict) else None)
+            events.append({"event": ev, "data": data})
+            pending_event = None
+    return events</code></pre>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-enc">
+      <div class="code-wrap">
+        <button class="copy-btn" data-copy="c-enc">Copy</button>
+        <pre id="c-enc"><code># Turn 1: request encrypted_content for stateless reasoning continuity
+t1 = client.post("https://api.meta.ai/v1/responses", json={
+    "model": "muse-ember-1.1",
+    "input": "Compute 19 * 23 and remember as X.",
+    "reasoning": {"effort": "low"},
+    "include": ["reasoning.encrypted_content"],
+    "max_output_tokens": 512,
+}).json()
+
+# Turn 2: replay t1["output"] verbatim (includes reasoning item + encrypted_content)
+t2 = client.post("https://api.meta.ai/v1/responses", json={
+    "model": "muse-ember-1.1",
+    "input": [
+        {"role": "user", "content": "Compute 19 * 23 and remember as X."},
+        *t1["output"],
+        {"role": "user", "content": "Add 13 to X."},
+    ],
+    "reasoning": {"effort": "minimal"},
+    "include": ["reasoning.encrypted_content"],
+}).json()</code></pre>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-msg">
+      <div class="code-wrap">
+        <button class="copy-btn" data-copy="c-msg">Copy</button>
+        <pre id="c-msg"><code># Observed /v1/messages response content array on muse-ember-1.1:
+# [
+#   {"type": "redacted_thinking", "data": "&lt;opaque-signature&gt;"},
+#   {"type": "text", "text": "META_MESSAGES_OK"}
+# ]
+# Always pass max_tokens &gt;= 1024 and preserve redacted_thinking blocks
+# in assistant turn history when continuing multi-turn conversations.</code></pre>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      <strong>Methodology &amp; Pricing Note:</strong> All 132 benchmark calls and 15 wire-protocol cassettes were executed live against <code>https://api.meta.ai</code> on December 14, 2026 using <code>muse-ember-1.1</code>. Cost estimates use Meta's published post-Dec-15 list pricing ($0.07/1M input, $0.002/1M cached input, $0.35/1M output, zero long-context surcharge).
+    </p>
+  </footer>
+</main>
+
+<script>
+// Reading progress bar
+window.addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / Math.max(h.scrollHeight - h.clientHeight, 1)) * 100;
+  document.getElementById("progressBar").style.width = pct + "%";
+});
+
+// Theme toggle
+const themeBtn = document.getElementById("themeBtn");
+themeBtn.addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  html.setAttribute("data-theme", next);
+  themeBtn.textContent = next === "dark" ? "Light mode" : "Dark mode";
+  renderLongContext(lcMode);
+  renderEffort(effMetric);
+});
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+// === CHART 1: Long Context SVG ===
+const lcData = [
+  { tok: 27.7, rawTok: "27,683", lat: 4.25, cost: 0.00214 },
+  { tok: 110.5, rawTok: "110,529", lat: 5.32, cost: 0.00788 },
+  { tok: 221.0, rawTok: "220,967", lat: 7.96, cost: 0.01568 },
+  { tok: 441.9, rawTok: "441,910", lat: 9.38, cost: 0.03110 },
+  { tok: 883.7, rawTok: "883,749", lat: 19.38, cost: 0.06211 },
+];
+let lcMode = "latency";
+
+function renderLongContext(mode) {
+  lcMode = mode;
+  const svg = document.getElementById("lcChart");
+  const tip = document.getElementById("lcTip");
+  const W = 820, H = 290, padL = 62, padR = 30, padT = 26, padB = 46;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxY = mode === "latency" ? 23 : 0.072;
+  const maxX = 920;
+  const accent = mode === "latency" ? cssVar("--accent") : cssVar("--green");
+  const border = cssVar("--border");
+  const muted = cssVar("--text-muted");
+  const textCol = cssVar("--text");
+
+  const xOf = (t) => padL + (t / maxX) * plotW;
+  const yOf = (v) => padT + plotH - (v / maxY) * plotH;
+
+  let out = "";
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxY * i) / 4;
+    const y = yOf(val);
+    const lbl = mode === "latency" ? val.toFixed(0) + "s" : "$" + val.toFixed(3);
+    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${border}" stroke-dasharray="4 4"/>`;
+    out += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" fill="${muted}" font-size="11">${lbl}</text>`;
+  }
+
+  const pts = lcData.map((d) => `${xOf(d.tok)},${yOf(mode === "latency" ? d.lat : d.cost)}`).join(" ");
+  out += `<polyline fill="none" stroke="${accent}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>`;
+
+  lcData.forEach((d, idx) => {
+    const cx = xOf(d.tok);
+    const val = mode === "latency" ? d.lat : d.cost;
+    const cy = yOf(val);
+    const vLbl = mode === "latency" ? `${d.lat.toFixed(2)}s` : `$${d.cost.toFixed(4)}`;
+    out += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="${accent}" stroke="${cssVar("--surface")}" stroke-width="2.5" data-idx="${idx}" style="cursor:pointer"/>`;
+    out += `<text x="${cx}" y="${cy - 12}" text-anchor="middle" fill="${textCol}" font-size="11.5" font-weight="700">${vLbl}</text>`;
+    out += `<text x="${cx}" y="${H - 18}" text-anchor="middle" fill="${muted}" font-size="11">${Math.round(d.tok)}K</text>`;
+  });
+  out += `<text x="${padL + plotW / 2}" y="${H - 2}" text-anchor="middle" fill="${muted}" font-size="11" font-weight="600">Actual Input Context (Tokens)</text>`;
+  svg.innerHTML = out;
+
+  svg.querySelectorAll("circle").forEach((c) => {
+    c.addEventListener("mouseenter", (e) => {
+      const d = lcData[+c.dataset.idx];
+      tip.innerHTML = `<strong>${d.rawTok} tokens</strong><br/>4/4 needles + sum exact<br/>Latency: ${d.lat}s &bull; Cost: $${d.cost.toFixed(5)}`;
+      tip.style.opacity = "1";
+    });
+    c.addEventListener("mousemove", (e) => {
+      const rect = svg.parentElement.getBoundingClientRect();
+      tip.style.left = Math.min(e.clientX - rect.left + 12, rect.width - 190) + "px";
+      tip.style.top = (e.clientY - rect.top - 58) + "px";
+    });
+    c.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+  });
+}
+
+document.querySelectorAll("#lcToggle .seg-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#lcToggle .seg-btn").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    renderLongContext(b.dataset.mode);
+  });
+});
+
+// === CHART 2: Reasoning Effort Pareto SVG ===
+const effData = [
+  { eff: "minimal", med: 2.90, p95: 4.66, rtok: 215.4, cost: 0.0822 },
+  { eff: "low",     med: 3.31, p95: 6.87, rtok: 488.7, cost: 0.1778 },
+  { eff: "medium",  med: 3.39, p95: 6.99, rtok: 472.3, cost: 0.1721 },
+  { eff: "high",    med: 4.48, p95: 10.76, rtok: 650.2, cost: 0.2344 },
+  { eff: "xhigh",   med: 4.14, p95: 13.07, rtok: 654.4, cost: 0.2358 },
+];
+let effMetric = "latency";
+
+function renderEffort(metric) {
+  effMetric = metric;
+  const svg = document.getElementById("effChart");
+  const tip = document.getElementById("effTip");
+  const W = 820, H = 300, padL = 62, padR = 24, padT = 32, padB = 42;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const border = cssVar("--border");
+  const muted = cssVar("--text-muted");
+  const textCol = cssVar("--text");
+  const blue = cssVar("--accent");
+  const amber = cssVar("--amber");
+  const purple = cssVar("--purple");
+  const red = cssVar("--red");
+
+  const maxY = metric === "latency" ? 15 : (metric === "tokens" ? 760 : 0.28);
+  const yOf = (v) => padT + plotH - (v / maxY) * plotH;
+
+  let out = "";
+  for (let i = 0; i <= 4; i++) {
+    const val = (maxY * i) / 4;
+    const y = yOf(val);
+    const lbl = metric === "latency" ? val.toFixed(0) + "s" : (metric === "tokens" ? Math.round(val) : "$" + val.toFixed(2));
+    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${border}" stroke-dasharray="4 4"/>`;
+    out += `<text x="${padL - 10}" y="${y + 4}" text-anchor="end" fill="${muted}" font-size="11">${lbl}</text>`;
+  }
+
+  const slotW = plotW / effData.length;
+  effData.forEach((d, i) => {
+    const cx = padL + slotW * i + slotW / 2;
+    if (metric === "latency") {
+      const bw = 36;
+      const y1 = yOf(d.med), h1 = padT + plotH - y1;
+      const y2 = yOf(d.p95), h2 = padT + plotH - y2;
+      out += `<rect x="${cx - bw - 3}" y="${y1}" width="${bw}" height="${h1}" rx="6" fill="${blue}" data-idx="${i}" style="cursor:pointer"/>`;
+      out += `<text x="${cx - bw/2 - 3}" y="${y1 - 6}" text-anchor="middle" fill="${textCol}" font-size="10.5" font-weight="700">${d.med.toFixed(1)}s</text>`;
+      out += `<rect x="${cx + 3}" y="${y2}" width="${bw}" height="${h2}" rx="6" fill="${amber}" data-idx="${i}" style="cursor:pointer"/>`;
+      out += `<text x="${cx + bw/2 + 3}" y="${y2 - 6}" text-anchor="middle" fill="${textCol}" font-size="10.5" font-weight="700">${d.p95.toFixed(1)}s</text>`;
+    } else if (metric === "tokens") {
+      const bw = 58;
+      const y = yOf(d.rtok), h = padT + plotH - y;
+      out += `<rect x="${cx - bw/2}" y="${y}" width="${bw}" height="${h}" rx="7" fill="${purple}" data-idx="${i}" style="cursor:pointer"/>`;
+      out += `<text x="${cx}" y="${y - 7}" text-anchor="middle" fill="${textCol}" font-size="11" font-weight="700">${Math.round(d.rtok)} tok</text>`;
+    } else {
+      const bw = 58;
+      const y = yOf(d.cost), h = padT + plotH - y;
+      out += `<rect x="${cx - bw/2}" y="${y}" width="${bw}" height="${h}" rx="7" fill="${red}" data-idx="${i}" style="cursor:pointer"/>`;
+      out += `<text x="${cx}" y="${y - 7}" text-anchor="middle" fill="${textCol}" font-size="11" font-weight="700">$${d.cost.toFixed(3)}</text>`;
+    }
+    out += `<text x="${cx}" y="${H - 14}" text-anchor="middle" fill="${textCol}" font-size="12" font-weight="700">${d.eff}</text>`;
+  });
+
+  if (metric === "latency") {
+    out += `<rect x="${W - 210}" y="6" width="10" height="10" rx="2" fill="${blue}"/><text x="${W - 195}" y="15" fill="${muted}" font-size="11">Median</text>`;
+    out += `<rect x="${W - 125}" y="6" width="10" height="10" rx="2" fill="${amber}"/><text x="${W - 110}" y="15" fill="${muted}" font-size="11">p95 Tail</text>`;
+  }
+  svg.innerHTML = out;
+
+  svg.querySelectorAll("rect[data-idx]").forEach((r) => {
+    r.addEventListener("mouseenter", () => {
+      const d = effData[+r.dataset.idx];
+      tip.innerHTML = `<strong>effort = ${d.eff}</strong> (15/15 = 100%)<br/>Median: ${d.med}s &bull; p95: ${d.p95}s<br/>Reasoning: ${d.rtok} tok &bull; Cost/1K: $${d.cost.toFixed(4)}`;
+      tip.style.opacity = "1";
+    });
+    r.addEventListener("mousemove", (e) => {
+      const rect = svg.parentElement.getBoundingClientRect();
+      tip.style.left = Math.min(e.clientX - rect.left + 12, rect.width - 210) + "px";
+      tip.style.top = (e.clientY - rect.top - 64) + "px";
+    });
+    r.addEventListener("mouseleave", () => { tip.style.opacity = "0"; });
+  });
+}
+
+document.querySelectorAll("#effToggle .seg-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#effToggle .seg-btn").forEach((x) => x.classList.remove("active"));
+    b.classList.add("active");
+    renderEffort(b.dataset.metric);
+  });
+});
+
+// === Interactive Cost Calculator ===
+function updateCalc() {
+  const calls = +document.getElementById("sCalls").value;
+  const inTok = +document.getElementById("sIn").value;
+  const cachePct = +document.getElementById("sCache").value;
+  const outTok = +document.getElementById("sEffort").value;
+
+  document.getElementById("vCalls").textContent = calls.toLocaleString();
+  document.getElementById("vIn").textContent = inTok.toLocaleString();
+  document.getElementById("vCache").textContent = cachePct + "%";
+
+  const monthCalls = calls * 30;
+  const cachedIn = inTok * (cachePct / 100);
+  const uncachedIn = inTok - cachedIn;
+  const perCall = (uncachedIn * 0.07 + cachedIn * 0.002 + outTok * 0.35) / 1e6;
+  const monthly = perCall * monthCalls;
+  const noCacheMonthly = ((inTok * 0.07 + outTok * 0.35) / 1e6) * monthCalls;
+  const saved = Math.max(noCacheMonthly - monthly, 0);
+
+  document.getElementById("outMonthly").textContent = "$" + monthly.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " / mo";
+  document.getElementById("outBreakdown").innerHTML =
+    `${(monthCalls / 1e6).toFixed(2)}M calls/mo &bull; <strong>$${(perCall * 1000).toFixed(4)}</strong> / 1K calls<br/>Prefix caching saves <strong>$${saved.toFixed(2)}/mo</strong> vs. uncached`;
+}
+["sCalls", "sIn", "sCache", "sEffort"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", updateCalc);
+});
+
+// === Protocol Tabs & Copy Buttons ===
+document.querySelectorAll("#codeTabs .seg-btn").forEach((b) => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#codeTabs .seg-btn").forEach((x) => x.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById(b.dataset.tab).classList.add("active");
+  });
+});
+
+document.querySelectorAll(".copy-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const txt = document.getElementById(btn.dataset.copy).innerText;
+    navigator.clipboard.writeText(txt).then(() => {
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+    });
+  });
+});
+
+// Initial render
+renderLongContext("latency");
+renderEffort("latency");
+updateCalc();
+</script>
+</body>
+</html>

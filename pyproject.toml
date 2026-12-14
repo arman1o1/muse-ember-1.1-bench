@@ -1,0 +1,15 @@
+[project]
+name = "muse-ember-1-1-bench"
+version = "1.0.0"
+description = "Empirical 4-track benchmark, interactive HTML report, and 15 sanitized wire-protocol VCR cassettes for Meta Muse Ember 1.1"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+bench = ["httpx>=0.27", "matplotlib>=3.8"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

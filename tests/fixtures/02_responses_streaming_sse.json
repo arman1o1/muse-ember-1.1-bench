@@ -1,0 +1,301 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/responses",
+    "headers": {
+      "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+      "Content-Type": "application/json",
+      "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+    },
+    "body": {
+      "model": "muse-ember-1.1",
+      "input": "Count from 1 to 5 separated by commas.",
+      "reasoning": {
+        "effort": "minimal"
+      },
+      "max_output_tokens": 512,
+      "stream": true
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "text/event-stream",
+      "x-ratelimit-limit-requests": "150",
+      "x-ratelimit-remaining-requests": "150",
+      "x-ratelimit-limit-tokens": "3000000",
+      "x-ratelimit-remaining-tokens": "3000000",
+      "x-request-id": "fa7a0b9b-049b-45b7-a99a-3e5204597827"
+    },
+    "sse_event_count": 13,
+    "sse_events": [
+      {
+        "event": "response.created",
+        "data": {
+          "response": {
+            "background": false,
+            "created_at": 1797257925.0,
+            "error": null,
+            "id": "resp_6b1ffac5d5f3c418aa7e464e",
+            "incomplete_details": null,
+            "instructions": null,
+            "max_output_tokens": 512,
+            "model": "muse-ember-1.1",
+            "object": "response",
+            "output": [],
+            "parallel_tool_calls": true,
+            "reasoning": {
+              "effort": "minimal"
+            },
+            "service_tier": "default",
+            "status": "in_progress",
+            "store": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_logprobs": 0,
+            "top_p": 1.0,
+            "truncation": "disabled"
+          },
+          "sequence_number": 0,
+          "type": "response.created"
+        }
+      },
+      {
+        "event": "response.in_progress",
+        "data": {
+          "response": {
+            "background": false,
+            "created_at": 1797257925.0,
+            "error": null,
+            "id": "resp_6b1ffac5d5f3c418aa7e464e",
+            "incomplete_details": null,
+            "instructions": null,
+            "max_output_tokens": 512,
+            "model": "muse-ember-1.1",
+            "object": "response",
+            "output": [],
+            "parallel_tool_calls": true,
+            "reasoning": {
+              "effort": "minimal"
+            },
+            "service_tier": "default",
+            "status": "in_progress",
+            "store": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_logprobs": 0,
+            "top_p": 1.0,
+            "truncation": "disabled"
+          },
+          "sequence_number": 1,
+          "type": "response.in_progress"
+        }
+      },
+      {
+        "event": "response.output_item.added",
+        "data": {
+          "item": {
+            "id": "rs_6b1ffac5d5f3c418aa7e464e:rs_01a274eb93cc7419a554862c1f007df9",
+            "status": "in_progress",
+            "summary": [],
+            "type": "reasoning"
+          },
+          "output_index": 0,
+          "sequence_number": 2,
+          "type": "response.output_item.added"
+        }
+      },
+      {
+        "event": "response.output_item.done",
+        "data": {
+          "item": {
+            "id": "rs_6b1ffac5d5f3c418aa7e464e:rs_01a274eb93cc7419a554862c1f007df9",
+            "status": "completed",
+            "summary": [],
+            "type": "reasoning"
+          },
+          "output_index": 0,
+          "sequence_number": 3,
+          "type": "response.output_item.done"
+        }
+      },
+      {
+        "event": "response.output_item.added",
+        "data": {
+          "item": {
+            "content": [],
+            "id": "msg_01a274eb9498721c8224504d163729e5",
+            "role": "assistant",
+            "status": "in_progress",
+            "type": "message"
+          },
+          "output_index": 1,
+          "sequence_number": 4,
+          "type": "response.output_item.added"
+        }
+      },
+      {
+        "event": "response.content_part.added",
+        "data": {
+          "content_index": 0,
+          "item_id": "msg_01a274eb9498721c8224504d163729e5",
+          "output_index": 1,
+          "part": {
+            "annotations": [],
+            "logprobs": [],
+            "text": "",
+            "type": "output_text"
+          },
+          "sequence_number": 5,
+          "type": "response.content_part.added"
+        }
+      },
+      {
+        "event": "response.output_text.delta",
+        "data": {
+          "content_index": 0,
+          "delta": "1, ",
+          "item_id": "msg_01a274eb9498721c8224504d163729e5",
+          "logprobs": [],
+          "output_index": 1,
+          "sequence_number": 6,
+          "type": "response.output_text.delta"
+        }
+      },
+      {
+        "event": "response.output_text.delta",
+        "data": {
+          "content_index": 0,
+          "delta": "2, 3, 4, 5",
+          "item_id": "msg_01a274eb9498721c8224504d163729e5",
+          "logprobs": [],
+          "output_index": 1,
+          "sequence_number": 7,
+          "type": "response.output_text.delta"
+        }
+      },
+      {
+        "event": "response.output_text.done",
+        "data": {
+          "content_index": 0,
+          "item_id": "msg_01a274eb9498721c8224504d163729e5",
+          "logprobs": [],
+          "output_index": 1,
+          "sequence_number": 8,
+          "text": "1, 2, 3, 4, 5",
+          "type": "response.output_text.done"
+        }
+      },
+      {
+        "event": "response.content_part.done",
+        "data": {
+          "content_index": 0,
+          "item_id": "msg_01a274eb9498721c8224504d163729e5",
+          "output_index": 1,
+          "part": {
+            "annotations": [],
+            "logprobs": [],
+            "text": "1, 2, 3, 4, 5",
+            "type": "output_text"
+          },
+          "sequence_number": 9,
+          "type": "response.content_part.done"
+        }
+      },
+      {
+        "event": "response.output_item.done",
+        "data": {
+          "item": {
+            "content": [
+              {
+                "annotations": [],
+                "logprobs": [],
+                "text": "1, 2, 3, 4, 5",
+                "type": "output_text"
+              }
+            ],
+            "id": "msg_01a274eb9498721c8224504d163729e5",
+            "role": "assistant",
+            "status": "completed",
+            "type": "message"
+          },
+          "output_index": 1,
+          "sequence_number": 10,
+          "type": "response.output_item.done"
+        }
+      },
+      {
+        "event": "response.completed",
+        "data": {
+          "response": {
+            "background": false,
+            "completed_at": 1797257925.0,
+            "created_at": 1797257925.0,
+            "error": null,
+            "id": "resp_6b1ffac5d5f3c418aa7e464e",
+            "incomplete_details": null,
+            "instructions": null,
+            "max_output_tokens": 512,
+            "model": "muse-ember-1.1",
+            "object": "response",
+            "output": [
+              {
+                "id": "rs_6b1ffac5d5f3c418aa7e464e:rs_01a274eb93cc7419a554862c1f007df9",
+                "status": "completed",
+                "summary": [],
+                "type": "reasoning"
+              },
+              {
+                "content": [
+                  {
+                    "annotations": [],
+                    "logprobs": [],
+                    "text": "1, 2, 3, 4, 5",
+                    "type": "output_text"
+                  }
+                ],
+                "id": "msg_01a274eb9498721c8224504d163729e5",
+                "role": "assistant",
+                "status": "completed",
+                "type": "message"
+              }
+            ],
+            "parallel_tool_calls": true,
+            "reasoning": {
+              "effort": "minimal"
+            },
+            "service_tier": "default",
+            "status": "completed",
+            "store": true,
+            "temperature": 1.0,
+            "tool_choice": "auto",
+            "tools": [],
+            "top_logprobs": 0,
+            "top_p": 1.0,
+            "truncation": "disabled",
+            "usage": {
+              "input_tokens": 19,
+              "input_tokens_details": {
+                "cached_tokens": 0
+              },
+              "output_tokens": 70,
+              "output_tokens_details": {
+                "reasoning_tokens": 48
+              },
+              "total_tokens": 89
+            }
+          },
+          "sequence_number": 11,
+          "type": "response.completed"
+        }
+      },
+      {
+        "event": null,
+        "data": "[DONE]"
+      }
+    ],
+    "raw_sse": "event: response.created\ndata: {\"response\":{\"background\":false,\"created_at\":1797257925.0,\"error\":null,\"id\":\"resp_6b1ffac5d5f3c418aa7e464e\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":512,\"model\":\"muse-ember-1.1\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"minimal\"},\"service_tier\":\"default\",\"status\":\"in_progress\",\"store\":true,\"temperature\":1.0,\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":1.0,\"truncation\":\"disabled\"},\"sequence_number\":0,\"type\":\"response.created\"}\n\nevent: response.in_progress\ndata: {\"response\":{\"background\":false,\"created_at\":1797257925.0,\"error\":null,\"id\":\"resp_6b1ffac5d5f3c418aa7e464e\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":512,\"model\":\"muse-ember-1.1\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"minimal\"},\"service_tier\":\"default\",\"status\":\"in_progress\",\"store\":true,\"temperature\":1.0,\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":1.0,\"truncation\":\"disabled\"},\"sequence_number\":1,\"type\":\"response.in_progress\"}\n\nevent: response.output_item.added\ndata: {\"item\":{\"id\":\"rs_6b1ffac5d5f3c418aa7e464e:rs_01a274eb93cc7419a554862c1f007df9\",\"status\":\"in_progress\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}\n\nevent: response.output_item.done\ndata: {\"item\":{\"id\":\"rs_6b1ffac5d5f3c418aa7e464e:rs_01a274eb93cc7419a554862c1f007df9\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":3,\"type\":\"response.output_item.done\"}\n\nevent: response.output_item.added\ndata: {\"item\":{\"content\":[],\"id\":\"msg_01a274eb9498721c8224504d163729e5\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":4,\"type\":\"response.output_item.added\"}\n\nevent: response.content_part.added\ndata: {\"content_index\":0,\"item_id\":\"msg_01a274eb9498721c8224504d163729e5\",\"output_index\":1,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":5,\"type\":\"response.content_part.added\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"1, \",\"item_id\":\"msg_01a274eb9498721c8224504d163729e5\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":6,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"2, 3, 4, 5\",\"item_id\":\"msg_01a274eb9498721c8224504d163729e5\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":7,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.done\ndata: {\"content_index\":0,\"item_id\":\"msg_01a274eb9498721c8224504d163729e5\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":8,\"text\":\"1, 2, 3, 4, 5\",\"type\":\"response.output_text.done\"}\n\nevent: response.content_part.done\ndata: {\"content_index\":0,\"item_id\":\"msg_01a274eb9498721c8224504d163729e5\",\"output_index\":1,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"1, 2, 3, 4, 5\",\"type\":\"output_text\"},\"sequence_number\":9,\"type\":\"response.content_part.done\"}\n\nevent: response.output_item.done\ndata: {\"item\":{\"content\":[{\"annotations\":[],\"logprobs\":[],\"text\":\"1, 2, 3, 4, 5\",\"type\":\"output_text\"}],\"id\":\"msg_01a274eb9498721c8224504d163729e5\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":10,\"type\":\"response.output_item.done\"}\n\nevent: response.completed\ndata: {\"response\":{\"background\":false,\"completed_at\":1797257925.0,\"created_at\":1797257925.0,\"error\":null,\"id\":\"resp_6b1ffac5d5f3c418aa7e464e\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":512,\"model\":\"muse-ember-1.1\",\"object\":\"response\",\"output\":[{\"id\":\"rs_6b1ffac5d5f3c418aa7e464e:rs_01a274eb93cc7419a554862c1f007df9\",\"status\":\"completed\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"logprobs\":[],\"text\":\"1, 2, 3, 4, 5\",\"type\":\"output_text\"}],\"id\":\"msg_01a274eb9498721c8224504d163729e5\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"reasoning\":{\"effort\":\"minimal\"},\"service_tier\":\"default\",\"status\":\"completed\",\"store\":true,\"temperature\":1.0,\"tool_choice\":\"auto\",\"tools\":[],\"top_logprobs\":0,\"top_p\":1.0,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":19,\"input_tokens_details\":{\"cached_tokens\":0},\"output_tokens\":70,\"output_tokens_details\":{\"reasoning_tokens\":48},\"total_tokens\":89}},\"sequence_number\":11,\"type\":\"response.completed\"}\n\ndata: [DONE]\n\n"
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/v1/responses",
+    "headers": {
+      "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+      "Content-Type": "application/json",
+      "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+    },
+    "body": {
+      "model": "muse-ember-1.1",
+      "input": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "input_text",
+              "text": "What single primary color fills this image? Reply with one word."
+            },
+            {
+              "type": "input_image",
+              "image_url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAKElEQVR4nO3NsQ0AAAzCMP5/un0CNkuZ41wybXsHAAAAAAAAAAAAxR4yw/wuPL6QkAAAAABJRU5ErkJggg=="
+            }
+          ]
+        }
+      ],
+      "reasoning": {
+        "effort": "minimal"
+      },
+      "max_output_tokens": 256
+    }
+  },
+  "response": {
+    "status_code": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-ratelimit-limit-requests": "150",
+      "x-ratelimit-remaining-requests": "143",
+      "x-ratelimit-limit-tokens": "3000000",
+      "x-ratelimit-remaining-tokens": "2998273",
+      "x-request-id": "b43f1b06-8979-4f39-a9f2-6ecd3b2fe919"
+    },
+    "body": {
+      "top_logprobs": 0,
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "service_tier": "default",
+      "model": "muse-ember-1.1",
+      "reasoning": {
+        "effort": "minimal"
+      },
+      "background": false,
+      "tools": [],
+      "tool_choice": "auto",
+      "truncation": "disabled",
+      "id": "resp_6b1ff8e05e5c9289bd3c47da",
+      "object": "response",
+      "status": "completed",
+      "created_at": 1797257440.0,
+      "completed_at": 1797257440.0,
+      "error": null,
+      "incomplete_details": null,
+      "output": [
+        {
+          "type": "reasoning",
+          "id": "rs_6b1ff8e05e5c9289bd3c47da:rs_59d181dd-3d5b-40dc-9997-508085717ba1",
+          "summary": [],
+          "status": "completed"
+        },
+        {
+          "type": "message",
+          "id": "msg_4a02a445-ce20-4bf2-ac65-06792cb0ed06",
+          "role": "assistant",
+          "content": [
+            {
+              "type": "output_text",
+              "text": "Red",
+              "annotations": [],
+              "logprobs": []
+            }
+          ],
+          "status": "completed"
+        }
+      ],
+      "instructions": null,
+      "usage": {
+        "input_tokens": 24,
+        "input_tokens_details": {
+          "cached_tokens": 0
+        },
+        "output_tokens": 56,
+        "output_tokens_details": {
+          "reasoning_tokens": 46
+        },
+        "total_tokens": 80
+      },
+      "parallel_tool_calls": true,
+      "store": true,
+      "max_output_tokens": 256
+    }
+  }
+}

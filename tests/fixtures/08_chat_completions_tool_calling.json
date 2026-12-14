@@ -1,0 +1,198 @@
+{
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+        },
+        "body": {
+          "model": "muse-ember-1.1",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Look up the price for SKU-404 using lookup_price."
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_price",
+                "description": "Look up item price by SKU.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "sku": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "sku"
+                  ]
+                }
+              }
+            }
+          ],
+          "max_tokens": 512
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit-requests": "150",
+          "x-ratelimit-remaining-requests": "140",
+          "x-ratelimit-limit-tokens": "3000000",
+          "x-ratelimit-remaining-tokens": "2997878",
+          "x-request-id": "4997bf1e-2b15-4f6e-82bd-ab0691268350"
+        },
+        "body": {
+          "id": "chatcmpl-01a274e4-47d0-771a-b193-f8c553e9a751",
+          "choices": [
+            {
+              "finish_reason": "tool_calls",
+              "index": 0,
+              "message": {
+                "content": "I'll look up the price for SKU-404.",
+                "refusal": null,
+                "tool_calls": [
+                  {
+                    "id": "call_8626d521-6d33-4cf0-9bd1-20de30df29fd",
+                    "type": "function",
+                    "function": {
+                      "name": "lookup_price",
+                      "arguments": "{\"sku\":\"SKU-404\"}"
+                    }
+                  }
+                ],
+                "role": "assistant"
+              },
+              "logprobs": null
+            }
+          ],
+          "created": 1797257447,
+          "model": "muse-ember-1.1",
+          "service_tier": "default",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 245,
+            "prompt_tokens": 482,
+            "total_tokens": 727,
+            "completion_tokens_details": {
+              "reasoning_tokens": 176
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/chat/completions",
+        "headers": {
+          "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+        },
+        "body": {
+          "model": "muse-ember-1.1",
+          "messages": [
+            {
+              "role": "user",
+              "content": "Look up the price for SKU-404 using lookup_price."
+            },
+            {
+              "content": "I'll look up the price for SKU-404.",
+              "refusal": null,
+              "tool_calls": [
+                {
+                  "id": "call_8626d521-6d33-4cf0-9bd1-20de30df29fd",
+                  "type": "function",
+                  "function": {
+                    "name": "lookup_price",
+                    "arguments": "{\"sku\":\"SKU-404\"}"
+                  }
+                }
+              ],
+              "role": "assistant"
+            },
+            {
+              "role": "tool",
+              "tool_call_id": "call_8626d521-6d33-4cf0-9bd1-20de30df29fd",
+              "content": "{\"sku\": \"SKU-404\", \"usd\": 19.99}"
+            }
+          ],
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "lookup_price",
+                "description": "Look up item price by SKU.",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "sku": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "sku"
+                  ]
+                }
+              }
+            }
+          ],
+          "max_tokens": 512
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit-requests": "150",
+          "x-ratelimit-remaining-requests": "139",
+          "x-ratelimit-limit-tokens": "3000000",
+          "x-ratelimit-remaining-tokens": "2997151",
+          "x-request-id": "29c6254c-11ca-4627-a6c5-deb0c5f9aeab"
+        },
+        "body": {
+          "id": "chatcmpl-01a274e4-5281-7362-9cf8-b9a0b7ffbbce",
+          "choices": [
+            {
+              "finish_reason": "stop",
+              "index": 0,
+              "message": {
+                "content": "The price for SKU-404 is **$19.99 USD**.",
+                "refusal": null,
+                "role": "assistant"
+              },
+              "logprobs": null
+            }
+          ],
+          "created": 1797257450,
+          "model": "muse-ember-1.1",
+          "service_tier": "default",
+          "object": "chat.completion",
+          "usage": {
+            "completion_tokens": 216,
+            "prompt_tokens": 582,
+            "total_tokens": 798,
+            "completion_tokens_details": {
+              "reasoning_tokens": 193
+            },
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

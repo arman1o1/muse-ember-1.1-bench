@@ -1,0 +1,199 @@
+{
+  "exchanges": [
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "x-api-key": "REDACTED_MODEL_API_KEY",
+          "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+          "anthropic-version": "2023-06-01",
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+        },
+        "body": {
+          "model": "muse-ember-1.1",
+          "max_tokens": 512,
+          "tools": [
+            {
+              "name": "get_stock",
+              "description": "Get inventory count for an item.",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "item": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "item"
+                ]
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Check stock for 'widget-7' using get_stock."
+            }
+          ]
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit-requests": "150",
+          "x-ratelimit-remaining-requests": "137",
+          "x-ratelimit-limit-tokens": "3000000",
+          "x-ratelimit-remaining-tokens": "2995950",
+          "x-request-id": "68140277-f94b-44c7-92dd-050adf5eed5a"
+        },
+        "body": {
+          "content": [
+            {
+              "data": "Q-PaDgH1O8E82J4e5q8gzDuFLeA-BpgclTexTubEWHJm4z7j9pfMYPoivGNfqTLWkw2WDZEUXNK8l9Nh82MyWRTWejsYfiG-aLrE9S-efTgmoLpQnN6JTMOig4jctXPjNOljlRwvXu_n3x8_HUK0quDNemIRC6zUzqb95Kt7apZ-vhsm-533D28v0lShTAdlxIqqzsIabryh-2oa_m3RqyiwtCBzTDDscvf3jBWahvY-sEs-u6gWEkzs-hGFJG1wGSgMeEikm_D8LcqxEbLm0al8AkqIl-XmORRQ0XB-hR_ycu5yMzoS4mAnrTI5jBjICwaOG8ZzCraxvfbr656Oh0EBwMZKx0MUxYf7wIFyeIviKTI1LtQtUPISnGqeb4lAfvQhiU7Ht9glKIJRMB4Oez7StcTtDp71P9y4cKLhBAhPcAnKHfx8KH_AZiNyDZfb0X8kjCoM5WNh2A75TO2vWVrxhUg2ZajvLgOp9hJpUVmA85edrz05TymtZfG_xTOU4NwvQDD2HPkFQVT1YgavD_E0y91DHsQdL4vC8qhrsEqYncQCl60BMUKwozOyqzvTx8ObVZrppTs7Y_M0F0R7nKmuzcolPMdIUbkdRHTzlDHxA5m9p334tpA4ncIq2EreB-HFMFc09PZuu7npeiIOi89dGz6WgCoLaOUhzPafywR4N4sid97FjA0HQqD0kZdAY_-7QGvdvrwh-zo2R8jg11dK0iz-p1FiCEWLFI5T3v6oGNv-byHyTff7U_5nvwsdzeLpGHOWckc0E2qR8b46a3yDcl58WeRdLADFIxRptWZExIFsrbxy0GtutPRAsGsC0FFJ4s_Bqu09aBNVK8t82XebPX0SHMf_T8XyLFmVKebNh9pwvc-0NUq6s00eeYiKXUbUWBDLvtShN-IRxU5I2U7stFCXGg58zKO6nbK36B11WTlcY3yQPksOlNTR24cSDyPD47xm-28Ah0nfATovj9m7RDZFAbPXNryM8S8dTozB09Z_oGJb9x-hbDnsB3FxLVwJkuXXGNqc2WAMTQWQ_0FmTCB8ZVxlgVMIcZwEP7yXm2_oz4Ag8kgKsgEHKuq0D042PcDYlc8dSpbnKfZwmNa1uoMPRQ6ElrMa_QExgFM5jHVtYSltF-c0RDjOV0v_p-JLbMtL_EKcZihXPqrwSfyB4VmIxN9rla-vE5qcFZtgCGlB69zyaC05NjZU4W2Ntb1qQ-v15ooPPs7leJG2j7xc_SNdRwlC0JppxMAaUHYcgdXB2amizKXt_XZmuONJ2jdgEA3qBC_gvEEQEybmp8YNa_LsiWanbPqZSVHcuNkFiff7lrX0_CVmBmaYJJIyLqCMMjkxrXI3I3W6HuE4tWyrWn-dvT34_NGIEPsNYbWl7cKkNNLjUPFgV0bEuxYxmnDT86zcCNAbjotwkw",
+              "type": "redacted_thinking"
+            },
+            {
+              "text": "Checking stock for widget-7.",
+              "type": "text"
+            },
+            {
+              "id": "call_375e3695-3c63-4cfc-892f-08f08ab84a9b",
+              "input": {
+                "item": "widget-7"
+              },
+              "name": "get_stock",
+              "type": "tool_use"
+            }
+          ],
+          "id": "msg_6b1ff8f022ca94ef07144fbf",
+          "model": "muse-ember-1.1",
+          "role": "assistant",
+          "stop_reason": "tool_use",
+          "stop_sequence": null,
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 482,
+            "output_tokens": 219,
+            "output_tokens_details": {
+              "thinking_tokens": 154
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/v1/messages",
+        "headers": {
+          "x-api-key": "REDACTED_MODEL_API_KEY",
+          "Authorization": "Bearer REDACTED_MODEL_API_KEY",
+          "anthropic-version": "2023-06-01",
+          "Content-Type": "application/json",
+          "User-Agent": "Mozilla/5.0 (compatible; Google-Agent; +https://developers.google.com/crawling/docs/crawlers-fetchers/google-agent)"
+        },
+        "body": {
+          "model": "muse-ember-1.1",
+          "max_tokens": 512,
+          "tools": [
+            {
+              "name": "get_stock",
+              "description": "Get inventory count for an item.",
+              "input_schema": {
+                "type": "object",
+                "properties": {
+                  "item": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "item"
+                ]
+              }
+            }
+          ],
+          "messages": [
+            {
+              "role": "user",
+              "content": "Check stock for 'widget-7' using get_stock."
+            },
+            {
+              "role": "assistant",
+              "content": [
+                {
+                  "data": "Q-PaDgH1O8E82J4e5q8gzDuFLeA-BpgclTexTubEWHJm4z7j9pfMYPoivGNfqTLWkw2WDZEUXNK8l9Nh82MyWRTWejsYfiG-aLrE9S-efTgmoLpQnN6JTMOig4jctXPjNOljlRwvXu_n3x8_HUK0quDNemIRC6zUzqb95Kt7apZ-vhsm-533D28v0lShTAdlxIqqzsIabryh-2oa_m3RqyiwtCBzTDDscvf3jBWahvY-sEs-u6gWEkzs-hGFJG1wGSgMeEikm_D8LcqxEbLm0al8AkqIl-XmORRQ0XB-hR_ycu5yMzoS4mAnrTI5jBjICwaOG8ZzCraxvfbr656Oh0EBwMZKx0MUxYf7wIFyeIviKTI1LtQtUPISnGqeb4lAfvQhiU7Ht9glKIJRMB4Oez7StcTtDp71P9y4cKLhBAhPcAnKHfx8KH_AZiNyDZfb0X8kjCoM5WNh2A75TO2vWVrxhUg2ZajvLgOp9hJpUVmA85edrz05TymtZfG_xTOU4NwvQDD2HPkFQVT1YgavD_E0y91DHsQdL4vC8qhrsEqYncQCl60BMUKwozOyqzvTx8ObVZrppTs7Y_M0F0R7nKmuzcolPMdIUbkdRHTzlDHxA5m9p334tpA4ncIq2EreB-HFMFc09PZuu7npeiIOi89dGz6WgCoLaOUhzPafywR4N4sid97FjA0HQqD0kZdAY_-7QGvdvrwh-zo2R8jg11dK0iz-p1FiCEWLFI5T3v6oGNv-byHyTff7U_5nvwsdzeLpGHOWckc0E2qR8b46a3yDcl58WeRdLADFIxRptWZExIFsrbxy0GtutPRAsGsC0FFJ4s_Bqu09aBNVK8t82XebPX0SHMf_T8XyLFmVKebNh9pwvc-0NUq6s00eeYiKXUbUWBDLvtShN-IRxU5I2U7stFCXGg58zKO6nbK36B11WTlcY3yQPksOlNTR24cSDyPD47xm-28Ah0nfATovj9m7RDZFAbPXNryM8S8dTozB09Z_oGJb9x-hbDnsB3FxLVwJkuXXGNqc2WAMTQWQ_0FmTCB8ZVxlgVMIcZwEP7yXm2_oz4Ag8kgKsgEHKuq0D042PcDYlc8dSpbnKfZwmNa1uoMPRQ6ElrMa_QExgFM5jHVtYSltF-c0RDjOV0v_p-JLbMtL_EKcZihXPqrwSfyB4VmIxN9rla-vE5qcFZtgCGlB69zyaC05NjZU4W2Ntb1qQ-v15ooPPs7leJG2j7xc_SNdRwlC0JppxMAaUHYcgdXB2amizKXt_XZmuONJ2jdgEA3qBC_gvEEQEybmp8YNa_LsiWanbPqZSVHcuNkFiff7lrX0_CVmBmaYJJIyLqCMMjkxrXI3I3W6HuE4tWyrWn-dvT34_NGIEPsNYbWl7cKkNNLjUPFgV0bEuxYxmnDT86zcCNAbjotwkw",
+                  "type": "redacted_thinking"
+                },
+                {
+                  "text": "Checking stock for widget-7.",
+                  "type": "text"
+                },
+                {
+                  "id": "call_375e3695-3c63-4cfc-892f-08f08ab84a9b",
+                  "input": {
+                    "item": "widget-7"
+                  },
+                  "name": "get_stock",
+                  "type": "tool_use"
+                }
+              ]
+            },
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "tool_result",
+                  "tool_use_id": "call_375e3695-3c63-4cfc-892f-08f08ab84a9b",
+                  "content": "{\"item\": \"widget-7\", \"qty\": 42}"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "response": {
+        "status_code": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-ratelimit-limit-requests": "150",
+          "x-ratelimit-remaining-requests": "135",
+          "x-ratelimit-limit-tokens": "3000000",
+          "x-ratelimit-remaining-tokens": "2995249",
+          "x-request-id": "3cdd7714-6bf7-4788-b3b8-89c913e54ac3"
+        },
+        "body": {
+          "content": [
+            {
+              "data": "Q-PaDgH9zusPIQqfH6bB4WGeNqO47DrbujG2xn__taiy1Ni3kQI0lUhvw27QBHxyROwCokWIfX9UQ8fusKVi8Wp5y5dEP8y1yZxJ9LQ6Jcb_nRlvjCRH04mtKnRQ2rp56xU_GpCEM7xqzjEcWqnisGQSYaqW4DTEQ_OKQ1bkhpcDEtN5eONvQTT6p0yMBiuZAGZxMoU35XUCAQ1sEEjSAQqjMWsKR31sGu_GJMxzwPXkZ3orSv5kC0gT3osA_oWwfsbE9sdHOr1aTLBCMYWjt-Z9JPIrhjdjPaNJ83bgEwunaq-1k_JVqzlHkxxbmt2EAVIgqyJaVPVMejntJzrSdL-HqHMX7N7y6cP6Aw-PG_anbzygQ0yvp4aK5qNOyXCReBrXF-vmQKUXXm6uNuFKObX11eMI-8lHVwb7rIGNz5TVUMNjOHkYKh78YuzAfad5YnDMO2Xs-eJSgGcys4pifNvEfhWc1TadwHNY3RZV5hGUg7GFBHTxsuuFTvt-xpzubMS_eOTDT6_Qc-vROs4MFF2zAeGZdRaigbeHs4nu7YY2q38xu-_VORkhDPHjtk3776fhEpwcvz_GZIPkDl7dOr3h7OeYM6kkFcEtR6fuXp6Va3OsKn9kQYKjAhxRwlxhuGpaIf3S0mSmLU7pOB2M7bEuiMlbAL7fKy2erv0bVdCPHICakRUKPwI8lhsmri-tFCGKirhgTxJQdM2Iljt60fGdZ-IeAqHvbar72CyJRcECROX98Dv9Hl_9Hkhbl97BzRJna4MKvyWrDMyvBSrU3Eb3UiSiFE0VIxldpmiIV7bakJFq9G7mQJmCIPDODgsGEMuGJ9Su0yipHkNcs2Jc46oO1vqyYTXVPJ9R0DZOl6svfnfzwRylFlWuE7hBtpWOo6ZTusHatmDUDUYq7ANEQ2hydbGh0bqMZDQ86m2DJpQziB3mjkWeHsHYoMyfevvCkvaY1ezaXmMdsQ1yXdjiZouoYdBlijZpqWMKRCy4n8vxIvs9vRXYPAfs5uXRYCs7N2RuOBcUvmwkGawO8IBEKRB9zdBcK8B2sTIuVqj7VyOeiUUupr6Q8Tzk5Pftjt8kLaQ98e6vOa349uM6AHf29XXl-UpaK815PXipoK_s_S09uwfhOQSafaB9-ydDU7eFi9S1xXn5gChiAXN5PnVVrua1xOj7pjHWhra5ZNPytEQqax9wQpyIjKRfEWql69KN9Ql3MYMT3I-cKncOuT1K0ArdrVQXTbgHbfP1UYAjWJwMDZyV63XSRtkjQFiTnORoNd5dtV7UFLj4fXkMAACXGjKfsqkG_js61nDO11xNs87kf5Oxpc3B1wHH0GAiypQbVXE-X1RAveJDfs1TQNqJxVf1c0TrwLBbcJXjC00GjZInB6rH2r9-oNrVuYnypis4xwSeRy2eNJz7zBZQGQ",
+              "type": "redacted_thinking"
+            },
+            {
+              "text": "Stock for **widget-7**: 42",
+              "type": "text"
+            }
+          ],
+          "id": "msg_6b1ff8f19644e646823c4a8e",
+          "model": "muse-ember-1.1",
+          "role": "assistant",
+          "stop_reason": "end_turn",
+          "stop_sequence": null,
+          "type": "message",
+          "usage": {
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 736,
+            "output_tokens": 68,
+            "output_tokens_details": {
+              "thinking_tokens": 50
+            }
+          }
+        }
+      }
+    }
+  ]
+}
